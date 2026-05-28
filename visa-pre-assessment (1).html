@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thai Visa Consultant — Free Visa Pre-Assessment</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#102a4c; --gold:#c9a227; --gold2:#e0bf4f;
+    --line:rgba(255,255,255,.12); --ok:#2e8b57; --warn:#c77d1a; --no:#a33;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;
+    background:radial-gradient(1200px 600px at 70% -10%,#16335e 0%,var(--navy) 45%,#081429 100%);
+    color:#eef2f8;min-height:100vh;line-height:1.55;}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+  header{text-align:center;padding:18px 0 6px}
+  .brand{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-family:Helvetica,Arial,sans-serif}
+  h1{font-size:30px;margin:8px 0 6px;font-weight:normal}
+  .sub{color:#b9c6db;font-size:15px;max-width:520px;margin:0 auto}
+  .disclaimer{background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.4);
+    border-radius:10px;padding:12px 16px;margin:22px 0;font-size:13px;color:#e9dcae;font-family:Helvetica,Arial,sans-serif}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .progress{height:6px;background:rgba(255,255,255,.1);border-radius:5px;overflow:hidden;margin-bottom:6px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .25s}
+  .pcount{font-family:Helvetica,Arial,sans-serif;font-size:11px;color:#9fb0c8;text-align:right;margin-bottom:14px;letter-spacing:.5px}
+  .q{font-size:21px;margin-bottom:4px}
+  .qhint{color:#9fb0c8;font-size:13px;margin-bottom:18px;font-family:Helvetica,Arial,sans-serif}
+  .opts{display:grid;gap:10px}
+  .opt{display:block;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    color:#eef2f8;padding:14px 16px;border-radius:11px;cursor:pointer;font-size:16px;font-family:Helvetica,Arial,sans-serif;transition:.15s}
+  .opt:hover{border-color:var(--gold);background:rgba(201,162,39,.1)}
+  .opt.sel{border-color:var(--gold);background:rgba(201,162,39,.18)}
+  .opt small{display:block;color:#9fb0c8;font-size:12px;margin-top:3px}
+  .nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+  button.btn{font-family:Helvetica,Arial,sans-serif;font-weight:bold;border:none;border-radius:10px;padding:13px 22px;cursor:pointer;font-size:15px;transition:.15s}
+  .btn-back{background:transparent;color:#b9c6db;border:1px solid var(--line)}
+  .btn-next{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#241c00}
+  .btn-next:disabled{opacity:.4;cursor:not-allowed}
+  .input,select{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.07);color:#fff;font-size:16px;font-family:Helvetica,Arial,sans-serif;margin-top:8px}
+  select option{background:#102a4c;color:#fff}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .result-badge{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-family:Helvetica,Arial,sans-serif}
+  .b-ok{background:rgba(46,139,87,.2);color:#7fe0a8;border:1px solid #2e8b57}
+  .b-warn{background:rgba(199,125,26,.2);color:#f0c069;border:1px solid var(--warn)}
+  .rec-visa{font-size:22px;margin:14px 0 10px;line-height:1.35}
+  .reasons{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#cdd8ea}
+  .reasons li{margin:7px 0 7px 18px}
+  .flag{background:rgba(199,125,26,.12);border:1px solid rgba(199,125,26,.4);border-radius:10px;
+    padding:11px 14px;margin-top:14px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#f0c069}
+  .svc-list{display:grid;gap:10px;margin-top:14px}
+  .svc{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:13px 15px;font-family:Helvetica,Arial,sans-serif}
+  .svc.match{border-color:var(--gold);background:rgba(201,162,39,.12)}
+  .svc .ic{font-size:20px;line-height:1.2}
+  .svc .nm{font-weight:bold;font-size:15px}
+  .svc .ds{color:#9fb0c8;font-size:13px;margin-top:2px}
+  .svc .badge{margin-left:auto;align-self:center;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--gold);color:#241c00;padding:3px 8px;border-radius:999px;font-weight:bold;white-space:nowrap}
+  .section-label{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9fb0c8;margin:20px 0 6px}
+  .cta{display:grid;gap:10px;margin-top:22px}
+  .cta a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:15px;border-radius:11px;font-family:Helvetica,Arial,sans-serif;font-weight:bold;font-size:16px}
+  .wa{background:#25d366;color:#063}
+  .tel{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+  .em{background:var(--gold);color:#241c00}
+  footer{text-align:center;color:#7e8da4;font-size:12px;margin-top:30px;font-family:Helvetica,Arial,sans-serif;line-height:1.7}
+  .summary{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#9fb0c8;background:rgba(0,0,0,.2);border-radius:10px;padding:12px 14px;margin-top:18px}
+  .summary b{color:#cdd8ea}
+  @media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Thai Visa Consultant</div>
+    <h1>Free Visa Pre-Assessment</h1>
+    <p class="sub">Answer a few questions and get an instant indication of which Thai visa or service suits you best.</p>
+  </header>
+  <div class="disclaimer">
+    &#9888;&#65039; <b>Unofficial assessment.</b> This is a preliminary, non-binding indication only — not a legal opinion or guarantee of approval. Rules change and final eligibility is decided by Thai authorities. Our consultants will confirm your specific case.
+  </div>
+  <div class="card" id="card"></div>
+  <footer>
+    Thai Visa Consultant &middot; Bangkok &middot; Chiang Mai &middot; Phuket<br>
+    Tel (+66) 081-792-3989 &middot; services@thaivisaconsultant.com
+  </footer>
+</div>
+
+<script>
+/* ============ CONFIG ============ */
+var CONFIG = {
+  whatsappLink:"https://wa.me/66817923989",
+  phone:"+66817923989",
+  phoneDisplay:"(+66) 081-792-3989",
+  email:"services@thaivisaconsultant.com"
+};
+
+/* ============ SERVICES ============ */
+var SERVICES = {
+  dtv:        {ic:"🌏", name:"Thailand DTV Visa Service", desc:"5-year visa for remote workers, freelancers & soft-power activities (Muay Thai, Thai cooking, etc.)."},
+  nonb:       {ic:"💼", name:"Thailand Business Visa (Non-B / Non-IB)", desc:"For foreigners working, investing or operating a business in Thailand."},
+  workpermit: {ic:"🪪", name:"Thailand Work Permit Service", desc:"Legal authorization to work in Thailand, paired with a Non-B / Non-IB visa."},
+  retirement: {ic:"🌴", name:"Thailand Retirement Visa Service", desc:"Long-term stay for applicants aged 50+ who are not working."},
+  marriage:   {ic:"💍", name:"Thailand Marriage Visa Service", desc:"For foreign spouses of Thai nationals."},
+  marriagereg:{ic:"📝", name:"Thailand Marriage Registration Service", desc:"Legally register a marriage in Thailand for international couples."}
+};
+var ALL_ORDER = ["dtv","nonb","workpermit","retirement","marriage","marriagereg"];
+
+var NATIONS = ["United Kingdom","United States","Australia","Canada","Germany","France","Netherlands","Italy","Spain","Sweden","Switzerland","Russia","China","India","Japan","South Korea","Philippines","Other / not listed"];
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function years(){var y=[],n=new Date().getFullYear();for(var i=n;i>=n-15;i--)y.push(i);return y;}
+
+/* ============ SHARED SCREENING QUESTIONS (asked for every service) ============ */
+/* These run AFTER the branch-specific questions. */
+var SHARED = [
+  {key:"nationality", q:"What is your nationality?", hint:"Some rules vary by nationality.",
+   select:NATIONS},
+  {key:"in_thailand", q:"Are you currently in Thailand?", hint:"Many visas must be applied for from outside Thailand.",
+   opts:[{v:"yes",t:"Yes, I'm in Thailand now"},{v:"no",t:"No, I'm outside Thailand"}]},
+  {key:"been_before", q:"Have you been to Thailand before?", hint:"",
+   opts:[{v:"yes",t:"Yes, I've visited / stayed before"},{v:"no",t:"No, this would be my first time"}]},
+  {key:"last_visit", q:"When were you last in Thailand?", hint:"Approximate month and year is fine.",
+   monthyear:true, showIf:function(a){return a.been_before==="yes";}},
+  {key:"prior_visa", q:"Have you held a Thai visa before?", hint:"Select the closest.",
+   opts:[
+     {v:"none",t:"No — only visa-exempt / tourist stamps"},
+     {v:"tourist",t:"Tourist visa (TR / SETV / METV)"},
+     {v:"longstay",t:"A long-stay visa (DTV, Non-B, Retirement, Marriage, ED, etc.)"},
+     {v:"unsure",t:"Not sure"}
+   ], showIf:function(a){return a.been_before==="yes";}},
+  {key:"immigration_issue", q:"Have you ever had any immigration issues in Thailand?", hint:"Be honest — this strongly affects eligibility. It stays private with our team.",
+   opts:[
+     {v:"none",t:"No issues at all"},
+     {v:"minor_over",t:"A short overstay (a few days), already settled"},
+     {v:"major_over",t:"A longer overstay (weeks/months)"},
+     {v:"blacklist",t:"Blacklist / ban / deportation / visa refusal"},
+     {v:"unsure",t:"Not sure"}
+   ]}
+];
+
+/* ============ BRANCH QUESTIONS ============ */
+/* Step 1 always asked first */
+var Q_PURPOSE = {key:"purpose", q:"What's your main reason for staying in Thailand?", hint:"Pick the closest match — we'll tailor the next questions.",
+  opts:[
+    {v:"work",   t:"Work for or run a company in Thailand", s:"Employed by / operating a Thai business"},
+    {v:"remote", t:"Work remotely or join a Thai activity", s:"Digital nomad, freelancer, Muay Thai, Thai cooking, etc."},
+    {v:"retire", t:"Retire or settle long-term", s:"Aged 50+, not intending to work"},
+    {v:"family", t:"Be with my Thai spouse / partner", s:"Married to, or marrying, a Thai national"}
+  ]};
+
+/* DTV branch */
+var BRANCH = {
+  remote:[
+    {key:"dtv_route", q:"Which DTV route fits you best?", hint:"The DTV has two main routes.",
+     opts:[
+       {v:"workcation",t:"Workcation", s:"Remote employee, freelancer, or own a company based outside Thailand"},
+       {v:"softpower", t:"Soft Power", s:"Joining a long Thai activity: Muay Thai, Thai cooking, sports, wellness, medical"},
+       {v:"both",      t:"Both / not sure", s:"We'll help you choose the strongest route"}
+     ]},
+    {key:"dtv_age20", q:"Are you 20 years or older?", hint:"Minimum age for the DTV.",
+     opts:[{v:"yes",t:"Yes"},{v:"no",t:"No, under 20"}]},
+    {key:"dtv_income_proof", q:"Can you prove income from outside Thailand?", hint:"Employment contract, freelance invoices, or business registration abroad.",
+     opts:[{v:"yes",t:"Yes, I have documents"},{v:"some",t:"Partly / informal income"},{v:"no",t:"No"}],
+     showIf:function(a){return a.dtv_route==="workcation"||a.dtv_route==="both";}},
+    {key:"dtv_activity", q:"Which Thai activity will you join?", hint:"Soft Power route.",
+     opts:[
+       {v:"muaythai",t:"Muay Thai training"},
+       {v:"cooking",t:"Thai cooking course"},
+       {v:"sport_wellness",t:"Sports / wellness / medical treatment"},
+       {v:"other",t:"Other cultural activity"}
+     ], showIf:function(a){return a.dtv_route==="softpower"||a.dtv_route==="both";}},
+    {key:"dtv_duration", q:"Will the activity / enrollment last 6 months or longer?", hint:"Longer programs have a much higher approval rate.",
+     opts:[{v:"yes",t:"Yes, 6 months or more"},{v:"short",t:"Shorter than 6 months"},{v:"unsure",t:"Not sure yet"}],
+     showIf:function(a){return a.dtv_route==="softpower"||a.dtv_route==="both";}},
+    {key:"dtv_funds", q:"Can you show ~500,000 THB in savings?", hint:"Shown via 3 months of bank statements (crypto / investments not accepted).",
+     opts:[{v:"yes",t:"Yes"},{v:"some",t:"Close / not sure"},{v:"no",t:"No"}]},
+    {key:"dtv_passport", q:"Is your passport valid for at least 6 more months?", hint:"",
+     opts:[{v:"yes",t:"Yes"},{v:"no",t:"No / expiring soon"},{v:"unsure",t:"Not sure"}]}
+  ],
+
+  retire:[
+    {key:"ret_age50", q:"Are you aged 50 or older?", hint:"Minimum age for the Retirement visa.",
+     opts:[{v:"yes",t:"Yes, 50 or older"},{v:"no",t:"No, under 50"}]},
+    {key:"ret_finance", q:"How will you meet the financial requirement?", hint:"About 800,000 THB in a Thai bank OR ~65,000 THB monthly income.",
+     opts:[
+       {v:"bank",t:"800,000 THB bank deposit"},
+       {v:"income",t:"~65,000 THB monthly income / pension"},
+       {v:"combo",t:"A combination of both"},
+       {v:"no",t:"Neither right now"}
+     ]},
+    {key:"ret_insurance", q:"Do you have (or can get) Thai health insurance?", hint:"Often required, especially for the Non-O-A retirement visa.",
+     opts:[{v:"yes",t:"Yes"},{v:"no",t:"No"},{v:"unsure",t:"Not sure"}]},
+    {key:"ret_account", q:"Do you have a Thai bank account?", hint:"Useful for the bank-deposit method.",
+     opts:[{v:"yes",t:"Yes"},{v:"no",t:"Not yet"}]}
+  ],
+
+  family:[
+    {key:"mar_status", q:"Are you legally married to a Thai national?", hint:"",
+     opts:[
+       {v:"yes",t:"Yes — legally registered"},
+       {v:"plan",t:"Not yet — we plan to register"},
+       {v:"no",t:"No / engaged only"}
+     ]},
+    {key:"mar_where", q:"Where was the marriage registered?", hint:"",
+     opts:[
+       {v:"thailand",t:"In Thailand (Amphur / district office)"},
+       {v:"abroad",t:"Abroad / in my home country"},
+       {v:"none",t:"Not registered yet"}
+     ], showIf:function(a){return a.mar_status==="yes"||a.mar_status==="plan";}},
+    {key:"mar_spouse_docs", q:"Can your Thai spouse provide ID card & house registration (Tabian Baan)?", hint:"Immigration requires these from the Thai spouse.",
+     opts:[{v:"yes",t:"Yes"},{v:"no",t:"No"},{v:"unsure",t:"Not sure"}],
+     showIf:function(a){return a.mar_status==="yes"||a.mar_status==="plan";}},
+    {key:"mar_finance", q:"Can you meet the marriage-visa financial requirement?", hint:"About 400,000 THB in a Thai bank OR ~40,000 THB monthly income.",
+     opts:[
+       {v:"bank",t:"400,000 THB bank deposit"},
+       {v:"income",t:"~40,000 THB monthly income"},
+       {v:"combo",t:"A combination"},
+       {v:"no",t:"Neither right now"}
+     ], showIf:function(a){return a.mar_status!=="no";}},
+    {key:"mar_live", q:"Do you and your spouse live together in Thailand (or plan to)?", hint:"Immigration may inspect the address and ask for photos.",
+     opts:[{v:"yes",t:"Yes"},{v:"plan",t:"Planning to"},{v:"no",t:"No"}],
+     showIf:function(a){return a.mar_status!=="no";}}
+  ],
+
+  work:[
+    {key:"work_has_employer", q:"Do you have a Thai employer or your own Thai company?", hint:"A Non-B visa is sponsored by a Thai company.",
+     opts:[
+       {v:"employer",t:"Yes — a Thai company will employ me"},
+       {v:"own",t:"I own / am setting up a Thai company"},
+       {v:"none",t:"Not yet"}
+     ]},
+    {key:"work_permit_need", q:"Will you need a work permit?", hint:"Required to legally work; paired with the Non-B visa.",
+     opts:[{v:"yes",t:"Yes, I'll be working"},{v:"unsure",t:"Possibly"},{v:"no",t:"No, business activities only"}]},
+    {key:"work_company_reqs", q:"Does the company meet the requirements?", hint:"~2M THB registered capital and ~4 Thai employees per foreign worker.",
+     opts:[{v:"yes",t:"Yes, it qualifies"},{v:"partly",t:"Partly / not sure"},{v:"no",t:"No / new company"},{v:"na",t:"Don't know yet"}],
+     showIf:function(a){return a.work_has_employer!=="none";}},
+    {key:"work_field", q:"What kind of work is it?", hint:"Some occupations are restricted for foreigners.",
+     opts:[
+       {v:"prof",t:"Professional / management / specialist"},
+       {v:"teach",t:"Teaching"},
+       {v:"invest",t:"Investor / business owner"},
+       {v:"other",t:"Other"}
+     ]}
+  ]
+};
+
+/* ============ FLOW BUILDER ============ */
+function flow(a){
+  var list=[Q_PURPOSE];
+  if(a.purpose && BRANCH[a.purpose]) list=list.concat(BRANCH[a.purpose]);
+  list=list.concat(SHARED);
+  list.push({key:"name", q:"Last thing — what's your name?", hint:"So our consultant can address you personally (optional).", input:true, placeholder:"Your name (optional)"});
+  return list.filter(function(q){return !q.showIf || q.showIf(a);});
+}
+
+/* ============ RECOMMENDATION ============ */
+function recommend(a){
+  var primary, also=[], reasons=[], confident=true, flags=[];
+
+  if(a.purpose==="remote"){
+    primary="dtv";
+    if(a.dtv_route==="workcation") reasons.push("Income from outside Thailand qualifies you for the DTV Workcation route.");
+    else if(a.dtv_route==="softpower") reasons.push("A long Thai activity (Muay Thai, cooking, etc.) qualifies you for the DTV Soft Power route.");
+    else reasons.push("The DTV has two routes (Workcation and Soft Power) — we'll pick the strongest for you.");
+    reasons.push("The DTV is a 5-year visa allowing 180-day stays per entry.");
+    if(a.dtv_age20==="no"){confident=false;flags.push("The DTV requires applicants to be at least 20.");}
+    if(a.dtv_route==="workcation"&&a.dtv_income_proof==="no"){confident=false;flags.push("Workcation needs proof of foreign income — the Soft Power route may suit you better.");}
+    if((a.dtv_route==="softpower"||a.dtv_route==="both")&&a.dtv_duration==="short"){confident=false;flags.push("Soft-power programs under 6 months have a high refusal rate — a longer enrollment is recommended.");}
+    if(a.dtv_funds==="no"){confident=false;flags.push("The ~500,000 THB savings requirement may be a hurdle.");}
+  }
+  else if(a.purpose==="retire"){
+    if(a.ret_age50==="yes"){primary="retirement";reasons.push("Age 50+ qualifies you for the Retirement visa.");reasons.push("For long-term living in Thailand without working, renewable yearly.");
+      if(a.ret_finance==="no"){confident=false;flags.push("Retirement requires ~800,000 THB in bank or ~65,000 THB/month income.");}
+      if(a.ret_insurance==="no")flags.push("Health insurance may be required — we can arrange a compliant policy.");
+    } else {primary="dtv";also=["nonb"];confident=false;reasons.push("Under 50, so the standard Retirement visa doesn't apply yet.");reasons.push("A DTV can be a flexible long-stay alternative — let's review your case.");}
+  }
+  else if(a.purpose==="family"){
+    if(a.mar_status==="yes"){primary="marriage";reasons.push("Legally married to a Thai national — the Marriage (Non-O) visa fits.");reasons.push("Allows a one-year stay with your spouse, renewable.");
+      if(a.mar_where==="abroad")flags.push("A marriage registered abroad must be recognised/translated for Thai use — we handle this.");
+      if(a.mar_finance==="no"){confident=false;flags.push("Marriage visa needs ~400,000 THB in bank or ~40,000 THB/month income.");}
+      if(a.mar_spouse_docs==="no")flags.push("Your Thai spouse's ID and house registration are required for this visa.");
+    } else if(a.mar_status==="plan"){primary="marriagereg";also=["marriage"];reasons.push("You plan to register the marriage — we handle the registration first.");reasons.push("Once married, you can move on to the Marriage visa.");}
+    else {primary="dtv";also=["nonb"];confident=false;reasons.push("Not married yet, so the Marriage visa may not apply.");reasons.push("Let's discuss the best long-stay option for you.");}
+  }
+  else { /* work */
+    primary="nonb";
+    if(a.work_permit_need==="yes"||a.work_permit_need==="unsure"){also=["workpermit"];reasons.push("Working in Thailand needs a Non-B / Non-IB visa plus a work permit — we handle both.");}
+    else reasons.push("Business activity in Thailand points to the Non-B / Non-IB visa.");
+    if(a.work_has_employer==="none"){confident=false;flags.push("A Non-B visa needs a sponsoring Thai company — we can advise on company setup.");}
+    if(a.work_company_reqs==="no"||a.work_company_reqs==="partly")flags.push("The company should have ~2M THB capital and ~4 Thai staff per foreign worker — we'll review this.");
+    if(a.work_field==="teach")reasons.push("Teaching roles have specific document needs (degree, criminal check) — we'll guide you.");
+  }
+
+  /* shared screening flags */
+  if(a.immigration_issue==="major_over"||a.immigration_issue==="blacklist"){confident=false;flags.push("Past overstay/blacklist issues strongly affect eligibility — please discuss this with us directly so we can check your status.");}
+  else if(a.immigration_issue==="minor_over")flags.push("A minor past overstay is usually manageable, but tell our consultant the details.");
+  else if(a.immigration_issue==="unsure")flags.push("We can help check your immigration record before you apply.");
+
+  if(a.in_thailand==="yes" && (primary==="nonb"||a.purpose==="work"))
+    flags.push("Most Non-B applications are made from outside Thailand — we'll confirm your options.");
+  if(a.dtv_passport==="no"||a.dtv_passport==="unsure")
+    flags.push("A passport valid 6+ months is required — renew it before applying if needed.");
+  if(a.nationality==="Other / not listed")
+    flags.push("We'll confirm any nationality-specific requirements for your case.");
+
+  return {primary:primary, also:also, reasons:reasons, confident:confident, flags:flags};
+}
+
+/* ============ STATE + RENDER ============ */
+var step=0, answers={};
+var card=document.getElementById('card');
+
+function render(){
+  var list=flow(answers);
+  if(step>=list.length) return renderResult();
+  if(step<0) step=0;
+  var q=list[step];
+  var pct=Math.round((step/list.length)*100);
+  var body;
+  if(q.input){
+    body='<input class="input" id="inp" placeholder="'+(q.placeholder||'')+'" value="'+(answers[q.key]||'')+'">';
+  } else if(q.select){
+    body='<select id="sel"><option value="">— select —</option>'+q.select.map(function(o){
+      return '<option '+(answers[q.key]===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select>';
+  } else if(q.monthyear){
+    var ym=answers[q.key]?answers[q.key].split('|'):["",""];
+    body='<div class="two"><select id="my_m"><option value="">Month</option>'+
+      MONTHS.map(function(m){return '<option '+(ym[0]===m?'selected':'')+'>'+m+'</option>';}).join('')+'</select>'+
+      '<select id="my_y"><option value="">Year</option>'+
+      years().map(function(y){return '<option '+(ym[1]==y?'selected':'')+'>'+y+'</option>';}).join('')+'</select></div>';
+  } else {
+    body='<div class="opts">'+q.opts.map(function(o){
+      return '<button class="opt '+(answers[q.key]===o.v?'sel':'')+'" data-v="'+o.v+'">'+o.t+(o.s?'<small>'+o.s+'</small>':'')+'</button>';
+    }).join('')+'</div>';
+  }
+  var answered = q.input ? true : (q.monthyear ? !!answers[q.key] : !!answers[q.key]);
+  card.innerHTML=
+    '<div class="progress"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="pcount">Question '+(step+1)+' of about '+list.length+'</div>'+
+    '<div class="q">'+q.q+'</div><div class="qhint">'+(q.hint||'')+'</div>'+body+
+    '<div class="nav">'+
+      '<button class="btn btn-back" '+(step===0?'style="visibility:hidden"':'')+' id="back">&larr; Back</button>'+
+      '<button class="btn btn-next" id="next" '+(answered?'':'disabled')+'>'+
+        (step===list.length-1?'See my result &rarr;':'Next &rarr;')+'</button>'+
+    '</div>';
+
+  var opts=card.querySelectorAll('.opt');
+  opts.forEach(function(b){b.onclick=function(){answers[q.key]=b.dataset.v;render();};});
+  var inp=document.getElementById('inp'); if(inp)inp.oninput=function(){answers[q.key]=inp.value;};
+  var sel=document.getElementById('sel'); if(sel)sel.onchange=function(){answers[q.key]=sel.value;render();};
+  var mm=document.getElementById('my_m'), my=document.getElementById('my_y');
+  function setMY(){if(mm.value&&my.value){answers[q.key]=mm.value+'|'+my.value;document.getElementById('next').disabled=false;}}
+  if(mm)mm.onchange=setMY; if(my)my.onchange=setMY;
+  document.getElementById('next').onclick=function(){step++;render();};
+  var back=document.getElementById('back'); if(back)back.onclick=function(){step--;render();};
+}
+
+function renderResult(){
+  var r=recommend(answers);
+  var greet=answers.name?(esc(answers.name)+', based on your answers'):"Based on your answers";
+  var matchSet={}; matchSet[r.primary]=true; (r.also||[]).forEach(function(k){matchSet[k]=true;});
+
+  var recommended=[r.primary].concat(r.also||[]).map(function(k){var s=SERVICES[k];
+    return '<div class="svc match"><div class="ic">'+s.ic+'</div><div><div class="nm">'+s.name+'</div><div class="ds">'+s.desc+'</div></div><div class="badge">Suggested</div></div>';}).join('');
+  var others=ALL_ORDER.filter(function(k){return !matchSet[k];}).map(function(k){var s=SERVICES[k];
+    return '<div class="svc"><div class="ic">'+s.ic+'</div><div><div class="nm">'+s.name+'</div><div class="ds">'+s.desc+'</div></div></div>';}).join('');
+  var flagsHtml=r.flags.length?'<div class="flag"><b>Worth discussing:</b><br>&bull; '+r.flags.join('<br>&bull; ')+'</div>':'';
+
+  var lv=answers.last_visit?answers.last_visit.replace('|',' '):'-';
+  var waText=encodeURIComponent(
+    "Hi Thai Visa Consultant! I completed the online pre-assessment.\n"+
+    "Name: "+(answers.name||"-")+"\n"+
+    "Nationality: "+(answers.nationality||"-")+"\n"+
+    "Suggested service: "+SERVICES[r.primary].name+"\n"+
+    "Currently in Thailand: "+(answers.in_thailand==="yes"?"Yes":"No")+"\n"+
+    "Last in Thailand: "+lv+"\n"+
+    "I'd like a free consultation.");
+
+  card.innerHTML=
+    '<span class="result-badge '+(r.confident?'b-ok':'b-warn')+'">'+(r.confident?'Preliminary match found':'Worth a conversation')+'</span>'+
+    '<div class="rec-visa">'+greet+', this looks like the best starting point:</div>'+
+    '<div class="svc-list">'+recommended+'</div>'+
+    '<ul class="reasons">'+r.reasons.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+    flagsHtml+
+    '<div class="section-label">All services we offer</div><div class="svc-list">'+others+'</div>'+
+    '<div class="summary"><b>Your answers:</b><br>'+summaryLine()+'</div>'+
+    '<div class="cta">'+
+      '<a class="wa" href="'+CONFIG.whatsappLink+'?text='+waText+'" target="_blank">&#128172; Chat with us on WhatsApp (free consult)</a>'+
+      '<a class="tel" href="tel:'+CONFIG.phone+'">&#128222; Call '+CONFIG.phoneDisplay+'</a>'+
+      '<a class="em" href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Visa enquiry — '+SERVICES[r.primary].name)+'&body='+waText+'">&#9993;&#65039; Email us</a>'+
+    '</div>'+
+    '<div class="nav"><button class="btn btn-back" id="restart">&#8634; Start over</button></div>';
+  document.getElementById('restart').onclick=function(){step=0;for(var k in answers)delete answers[k];render();};
+}
+
+function summaryLine(){
+  var parts=[];
+  var map={purpose:"Purpose",nationality:"Nationality",in_thailand:"In Thailand now",been_before:"Been before",
+    last_visit:"Last visit",prior_visa:"Prior visa",immigration_issue:"Immigration record"};
+  for(var k in map){ if(answers[k]) parts.push("<b>"+map[k]+":</b> "+esc((""+answers[k]).replace('|',' ')));}
+  return parts.join(" &middot; ");
+}
+
+function esc(s){return (s==null?"":""+s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+render();
+</script>
+</body>
+</html>
